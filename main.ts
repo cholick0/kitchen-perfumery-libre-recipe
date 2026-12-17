@@ -21,6 +21,21 @@ if (chars < 1 || chars > 800 || ENTRY.trim().length === 0) {
   throw new Error(`entry is ${chars} characters, must be 1-800 non-blank`);
 }
 
+// Every public note must appear, and the weighed ingredients must total
+// exactly the 10.00 g bottle (the gram figures also include the 0.01 g
+// scale resolution and the stated 10.00 g total, hence 20.01).
+for (const note of [
+  "lavender", "mandarin", "blackcurrant", "petitgrain", "orange blossom",
+  "jasmine", "musk", "vanilla", "cedar", "ambergris", "patch test",
+]) {
+  if (!ENTRY.toLowerCase().includes(note)) throw new Error(`missing: ${note}`);
+}
+const grams = [...ENTRY.matchAll(/(\d+\.\d\d) g/g)]
+  .reduce((sum, m) => sum + Number(m[1]), 0);
+if (Math.abs(grams - 20.01) > 0.001) {
+  throw new Error(`ingredient grams do not total 10.00 g (sum check ${grams})`);
+}
+
 const outDir =
   process.env.OUTPUT_DIR ?? process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });

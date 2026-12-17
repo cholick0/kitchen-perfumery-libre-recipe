@@ -11,9 +11,10 @@ mixing and maceration steps and a patch-test safety note.
 
 ## How it works
 
-`main.ts` (Node 22) writes the recipe to `/output/entry.txt` (honouring
-`$OUTPUT_DIR`), with a self-check that it is 1-800 characters and a
-byte-for-byte read-back verification.
+`main.ts` (Node 22) writes the 788-character recipe to `/output/entry.txt`
+(honouring `$OUTPUT_DIR`), with self-checks that it is 1-800 characters,
+names every public note, and that the weighed ingredients total exactly
+10.00 g, plus a byte-for-byte read-back verification.
 
 ```sh
 node main.ts
