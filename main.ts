@@ -9,11 +9,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // mixing and maceration steps; one clear patch-test safety note.
 // Gate: /output/entry.txt must be UTF-8 text of 1-800 characters.
 const ENTRY = `Kitchen Libre, an original inspired-by blend (one 10 g bottle)
-Weigh with a 0.01 g scale into a clean glass vial:
+Use cosmetic-grade oils. Weigh with a 0.01 g scale into a clean glass vial:
 Top: lavender oil 0.15 g, mandarin oil 0.25 g, blackcurrant absolute 0.10 g, petitgrain oil 0.15 g.
 Heart: lavender oil 0.25 g, orange blossom absolute 0.30 g, jasmine absolute 0.20 g.
 Base: synthetic musk 0.20 g, vanilla absolute 0.15 g, cedarwood oil 0.15 g, synthetic ambergris accord 0.10 g.
-Add perfumer's alcohol 8.00 g (total 10.00 g). Cap and shake 30 seconds. Macerate 14 days in a cool, dark cupboard, shaking gently daily for the first week, then rest 2 days undisturbed. Pour into a small spray bottle and label with the date.
+Add perfumer's alcohol 8.00 g (total 10.00 g). Cap and shake 30 seconds. Macerate 14 days in a cool, dark cupboard, shaking gently daily for the first week, then rest 2 days. Decant to a spray bottle; label with the date. Keep away from flames.
 Patch test: dab a little on the inner elbow, wait 24 hours, and do not use it if redness or itching appears.`;
 
 const chars = [...ENTRY].length;
